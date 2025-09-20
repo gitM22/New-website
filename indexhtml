@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learn about accessible and SEO-friendly web design using semantic HTML5 tags.">
+  <meta name="author" content="Your Name">
+  <title>Accessible & SEO-Friendly HTML5 Page</title>
+</head>
+
+<body>
+  <!-- Header landmark -->
+  <header>
+    <h1>Accessible & SEO-Friendly Web Design</h1>
+    <p>Building websites that are human-readable and search-engine friendly.</p>
+    
+    <!-- Navigation landmark with accessibility label -->
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#benefits">Benefits</a></li>
+        <li><a href="#tips">Tips</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main content landmark -->
+  <main id="main-content">
+    <!-- About section -->
+    <section id="about">
+      <h2>About This Page</h2>
+      <p>This page demonstrates the use of semantic HTML5 elements, accessibility best practices, and beginner-level SEO optimization techniques. It is designed to be clear, structured, and easy to navigate for both users and search engines.</p>
+    </section>
+
+    <!-- Benefits section -->
+    <section id="benefits">
+      <h2>Why Semantic HTML Matters</h2>
+      <article>
+        <h3>Improved Accessibility</h3>
+        <p>Screen readers can better interpret your page when you use proper HTML5 landmarks, making your content more inclusive.</p>
+      </article>
+      <article>
+        <h3>Better SEO</h3>
+        <p>Search engines understand your content hierarchy, improving how your site appears in search results.</p>
+      </article>
+      <article>
+        <h3>Cleaner Code</h3>
+        <p>Using semantic tags instead of generic <code>&lt;div&gt;</code> or <code>&lt;span&gt;</code> keeps your code organized and easier to maintain.</p>
+      </article>
+    </section>
+
+    <!-- Tips section -->
+    <section id="tips">
+      <h2>Beginner-Friendly SEO & Accessibility Tips</h2>
+      <ul>
+        <li>Use descriptive and unique page titles.</li>
+        <li>Maintain a logical heading hierarchy (H1 → H2 → H3).</li>
+        <li>Provide <strong>alt text</strong> for images for screen readers.</li>
+        <li>Use meaningful link text (avoid “click here”).</li>
+        <li>Ensure your site is mobile-friendly with <code>&lt;meta name="viewport"&gt;</code>.</li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- Footer landmark -->
+  <footer id="contact">
+    <p>Contact: <a href="mailto:yourname@example.com">yourname@example.com</a></p>
+    <p>&copy; 2025 Accessible Web Demo. All rights reserved.</p>
+  </footer>
+</body>
+</html>
