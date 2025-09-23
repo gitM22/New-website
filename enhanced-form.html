@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Enhanced HTML5 Form — enhanced-form.html</title>
+  <meta name="description" content="A well-structured HTML5 form demonstrating variety of inputs, validation, semantic layout, lists, tables, and media.">
+  <style>
+    :root{--max-width:900px;--accent:#2b7a78;--muted:#666}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;line-height:1.45;margin:0;padding:1rem;background:#f7faf9;color:#0b1320}
+    .container{max-width:var(--max-width);margin:1.25rem auto;background:#fff;padding:1.25rem;border-radius:12px;box-shadow:0 6px 24px rgba(10,10,10,0.06)}
+    header, footer{padding:.5rem 0}
+    header h1{margin:.25rem 0;font-size:1.5rem;color:var(--accent)}
+    .lead{color:var(--muted);font-size:.95rem}
+    nav ul{display:flex;gap:.5rem;list-style:none;padding:0;margin:.5rem 0}
+    nav a{font-size:.9rem;color:var(--accent);text-decoration:none}
+    main{display:grid;grid-template-columns:1fr;gap:1rem}
+    .two-col{display:grid;grid-template-columns:1fr 340px;gap:1rem}
+    fieldset{border:1px solid #e6eef0;padding:1rem;border-radius:8px}
+    legend{font-weight:600}
+    label{display:block;margin:.45rem 0 .25rem;font-weight:600}
+    input,select,textarea{width:100%;padding:.5rem;border-radius:6px;border:1px solid #d6e2e5}
+    .small{font-size:.85rem;color:var(--muted)}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+    .actions{display:flex;gap:.5rem;align-items:center;margin-top:.5rem}
+    button{background:var(--accent);color:#fff;padding:.55rem .9rem;border:0;border-radius:8px;cursor:pointer}
+    button.secondary{background:#e6eef0;color:var(--accent)}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:.5rem;border:1px solid #eef6f6;text-align:left}
+    caption{font-weight:600;padding:.5rem 0}
+    .media{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+    @media (max-width:800px){.two-col{grid-template-columns:1fr} .row{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Enhanced HTML5 Form Demo</h1>
+      <p class="lead">This single file demonstrates semantic layout, lists, tables, embedded media, and a comprehensive HTML5 form with validation attributes.</p>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#form">Form</a></li>
+          <li><a href="#media">Media</a></li>
+          <li><a href="#summary">Summary</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section id="overview" aria-labelledby="overview-heading">
+        <h2 id="overview-heading">What this page includes</h2>
+        <ul>
+          <li>Semantic HTML structure using &lt;header&gt;, &lt;main&gt;, &lt;section&gt;, &lt;article&gt;, &lt;aside&gt;, and &lt;footer&gt;.</li>
+          <li>Well-labeled form controls with <code>label</code> elements and ARIA helper text.</li>
+          <li>HTML5 validation: <code>required</code>, <code>type</code>, <code>pattern</code>, <code>min</code>, <code>max</code>, <code>step</code>, <code>readonly</code>, and <code>autocomplete</code>.</li>
+          <li>Accessible media with alternatives and captions.</li>
+        </ul>
+      </section>
+
+      <div class="two-col">
+        <section id="form" aria-labelledby="form-heading">
+          <h2 id="form-heading">Complete HTML5 Form</h2>
+
+          <form id="enhancedForm" action="#" method="post" enctype="multipart/form-data" autocomplete="on">
+
+            <fieldset>
+              <legend>Personal Information</legend>
+
+              <div class="row">
+                <div>
+                  <label for="firstName">First name <span class="small">(required)</span></label>
+                  <input id="firstName" name="firstName" type="text" placeholder="Jane" required autocomplete="given-name" maxlength="40">
+                </div>
+                <div>
+                  <label for="lastName">Last name <span class="small">(required)</span></label>
+                  <input id="lastName" name="lastName" type="text" placeholder="Doe" required autocomplete="family-name" maxlength="40">
+                </div>
+              </div>
+
+              <label for="email">Email address</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" required autocomplete="email" aria-describedby="emailHelp">
+              <p id="emailHelp" class="small">We'll use this to send a confirmation (HTML5 validates format).</p>
+
+              <label for="phone">Phone number</label>
+              <input id="phone" name="phone" type="tel" placeholder="0712345678" required pattern="\d{10}" inputmode="tel" autocomplete="tel" aria-describedby="phoneHelp">
+              <p id="phoneHelp" class="small">Enter 10 digits — numbers only. Example: 0712345678</p>
+
+              <label for="refcode">Referral code <span class="small">(readonly)</span></label>
+              <input id="refcode" name="refcode" type="text" readonly value="WELCOME2025" aria-readonly="true">
+
+            </fieldset>
+
+            <fieldset>
+              <legend>Account & Security</legend>
+
+              <div class="row">
+                <div>
+                  <label for="username">Username</label>
+                  <input id="username" name="username" type="text" placeholder="choose-a-handle" required minlength="4" maxlength="20" autocomplete="username">
+                </div>
+                <div>
+                  <label for="password">Password</label>
+                  <input id="password" name="password" type="password" placeholder="••••••••" required minlength="8" autocomplete="new-password">
+                </div>
+              </div>
+
+              <label for="website">Personal website</label>
+              <input id="website" name="website" type="url" placeholder="https://example.com" autocomplete="url">
+
+              <label for="birthdate">Date of birth</label>
+              <input id="birthdate" name="birthdate" type="date" required max="2007-12-31" aria-describedby="dobHelp">
+              <p id="dobHelp" class="small">You must be under 18? (example max set to 2007-12-31 for demo). Adjust as needed.</p>
+
+            </fieldset>
+
+            <fieldset>
+              <legend>Preferences & Extras</legend>
+
+              <label for="contactTime">Preferred contact time</label>
+              <input id="contactTime" name="contactTime" type="time" required>
+
+              <label for="color">Favorite color</label>
+              <input id="color" name="color" type="color" value="#2b7a78">
+
+              <label for="satisfaction">Satisfaction (0–10)</label>
+              <input id="satisfaction" name="satisfaction" type="range" min="0" max="10" step="1" value="7" aria-valuemin="0" aria-valuemax="10">
+
+              <label for="quantity">Number of licences</label>
+              <input id="quantity" name="quantity" type="number" min="1" max="100" value="1" required>
+
+              <label for="rating">Rate this demo (decimal allowed)</label>
+              <input id="rating" name="rating" type="number" min="0" max="5" step="0.1" placeholder="4.2">
+
+              <label for="profilePic">Upload profile photo</label>
+              <input id="profilePic" name="profilePic" type="file" accept="image/*" aria-describedby="fileHelp">
+              <p id="fileHelp" class="small">Optional. Images only. Max size enforcement should be handled server-side.</p>
+
+              <label for="about">About you</label>
+              <textarea id="about" name="about" rows="4" placeholder="A short bio..." maxlength="500" autocomplete="off"></textarea>
+
+            </fieldset>
+
+            <fieldset>
+              <legend>Selections & Consent</legend>
+
+              <p class="small">Choose plan:</p>
+              <label><input type="radio" name="plan" value="free" checked required> Free</label><br>
+              <label><input type="radio" name="plan" value="pro"> Pro</label><br>
+              <label><input type="radio" name="plan" value="enterprise"> Enterprise</label>
+
+              <p class="small" style="margin-top:.5rem">Interests (choose multiple):</p>
+              <label><input type="checkbox" name="interests" value="news"> News</label><br>
+              <label><input type="checkbox" name="interests" value="updates"> Product updates</label><br>
+              <label><input type="checkbox" name="interests" value="offers"> Exclusive offers</label>
+
+              <label for="country">Country</label>
+              <select id="country" name="country" required autocomplete="country">
+                <option value="">— Select country —</option>
+                <option>Kenya</option>
+                <option>Tanzania</option>
+                <option>United Kingdom</option>
+                <option>United States</option>
+                <option>Other</option>
+              </select>
+
+              <input type="hidden" name="formVersion" value="1.0">
+
+              <div class="actions">
+                <button type="submit">Submit form</button>
+                <button type="reset" class="secondary">Reset</button>
+              </div>
+
+            </fieldset>
+
+          </form>
+
+        </section>
+
+        <aside aria-labelledby="media-heading">
+          <h2 id="media-heading">Media & Examples</h2>
+          <div class="media">
+            <figure>
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Opuntia_ficus-indica_%28prickly_pear%29_2.jpg/640px-Opuntia_ficus-indica_%28prickly_pear%29_2.jpg" alt="Prickly pear cactus showing pads and fruit" loading="lazy" style="width:100%;border-radius:8px">
+              <figcaption class="small">Example image with meaningful alt text.</figcaption>
+            </figure>
+
+            <figure>
+              <audio controls>
+                <source src="https://interactive-examples.mdn.mozilla.net/media/examples/t-rex-roar.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+              </audio>
+              <figcaption class="small">Audio example with fallback text.</figcaption>
+            </figure>
+
+          </div>
+
+          <div style="margin-top:.75rem">
+            <video controls width="100%" style="border-radius:8px">
+              <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+              Sorry — your browser can’t play this video.
+            </video>
+            <p class="small">Video includes captions where available; always provide text alternatives for accessibility.</p>
+          </div>
+
+          <section style="margin-top:1rem">
+            <h3>Quick facts (definition list)</h3>
+            <dl>
+              <dt>Form validation</dt>
+              <dd class="small">Built-in browser checks enforce required fields, types, ranges, and patterns.</dd>
+              <dt>Accessibility</dt>
+              <dd class="small">Use &lt;label&gt; and ARIA where needed; provide alt text and captions for media.</dd>
+            </dl>
+          </section>
+
+        </aside>
+      </div>
+
+      <section id="summary" aria-labelledby="summary-heading">
+        <h2 id="summary-heading">Summary table and sample content</h2>
+
+        <article>
+          <p class="small">Below is a small table summarizing some of the input types used in the form.</p>
+          <table>
+            <caption>Form input summary</caption>
+            <thead>
+              <tr><th>Input type</th><th>Example attribute(s)</th><th>Purpose</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>email</td><td>type="email", required, autocomplete="email"</td><td>Validates email format</td></tr>
+              <tr><td>tel</td><td>pattern="\d{10}", inputmode="tel"</td><td>Enforces numeric phone format</td></tr>
+              <tr><td>file</td><td>accept="image/*"</td><td>Uploads images</td></tr>
+              <tr><td>range</td><td>min, max, step</td><td>Slider for numeric preference</td></tr>
+              <tr><td>color</td><td>type="color"</td><td>Color picker UI</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+      </section>
+
+    </main>
+
+    <footer>
+      <p class="small">This demo file is named <strong>enhanced-form.html</strong>. Use it as a template — copy, adapt, or extend for projects. All HTML5 validation attributes are used correctly where applicable.</p>
+    </footer>
+  </div>
+
+  <script>
+    // Optional: intercept submit to demonstrate client-side validation and show a summary in the console.
+    document.getElementById('enhancedForm').addEventListener('submit', function(e){
+      if(!this.checkValidity()){
+        // Let the browser show native validation UI. Prevent further processing.
+        return;
+      }
+      e.preventDefault();
+      const data = new FormData(this);
+      // Create a small summary object
+      const summary = {};
+      for(const [k,v] of data.entries()){
+        // group repeated keys (checkboxes)
+        if(summary[k]){
+          if(Array.isArray(summary[k])) summary[k].push(v);
+          else summary[k] = [summary[k], v];
+        } else summary[k]=v;
+      }
+      console.log('Form submission intercepted (demo). Collected values:', summary);
+      alert('Form validated successfully — check the console for a demo summary.');
+    });
+  </script>
+</body>
+</html>
